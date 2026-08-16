@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  /* LIMS Custom HSL & Hex Colors mapped to Tailwind v4 theme variables */
+  --color-background: hsl(0 0% 100%);
+  --color-foreground: hsl(0 0% 13.3%);
+
+  --color-primary: hsl(177 100% 49.6%); /* Teal #00ACA3 */
+  --color-primary-foreground: hsl(0 0% 100%);
+
+  --color-secondary: hsl(48 95% 50.4%); /* Gold #D8C503 */
+  --color-secondary-foreground: hsl(0 0% 100%);
+
+  --color-accent: hsl(12 82% 69.2%); /* Coral #F58869 */
+  --color-accent-foreground: hsl(0 0% 100%);
+
+  --color-destructive: hsl(0 84.2% 60.2%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+
+  --color-muted: hsl(0 0% 96.1%);
+  --color-muted-foreground: hsl(0 0% 45.1%);
+
+  --color-input: hsl(0 0% 89.8%);
+  --color-ring: hsl(177 100% 49.6%);
+  --radius-lg: 0.5rem;
+
+  /* Theme color overrides for older v3 classes used below */
+  --color-teal-500: #00ACA3;
+  --color-teal-600: #00968F;
+  --color-gold-500: #D8C503;
+  --color-gold-600: #BFAF02;
+  --color-coral-500: #F58869;
+  --color-coral-600: #E07353;
+  --color-neutral-lighter: #FAFAFA;
+  --color-neutral-dark: #333333;
+}
+
+/* Native CSS Variables for backward compatibility / shadcn */
+:root {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 13.3%;
+  --primary: 177 100% 49.6%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 48 95% 50.4%;
+  --secondary-foreground: 0 0% 100%;
+  --accent: 12 82% 69.2%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 100%;
+  --muted: 0 0% 96.1%;
+  --muted-foreground: 0 0% 45.1%;
+  --input: 0 0% 89.8%;
+  --ring: 177 100% 49.6%;
+}
+
+.dark {
+  --background: 0 0% 3.6%;
+  --foreground: 0 0% 98.2%;
+  --primary: 177 100% 49.6%;
+  --primary-foreground: 0 0% 9%;
+  --secondary: 48 95% 50.4%;
+  --secondary-foreground: 0 0% 9%;
+  --accent: 12 82% 69.2%;
+  --accent-foreground: 0 0% 9%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98.2%;
+  --muted: 0 0% 14.9%;
+  --muted-foreground: 0 0% 63.9%;
+  --input: 0 0% 14.9%;
+  --ring: 177 100% 49.6%;
+}
+
+/* Global Native Element Styling */
+* {
+  @apply antialiased;
+}
+
+body {
+  @apply bg-neutral-lighter text-neutral-dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Components Utilities using v4 @utility syntax */
+@utility btn-primary {
+  @apply bg-teal-500 text-white hover:bg-teal-600 transition-colors;
+}
+
+@utility btn-secondary {
+  @apply bg-gold-500 text-white hover:bg-gold-600 transition-colors;
+}
+
+@utility btn-accent {
+  @apply bg-coral-500 text-white hover:bg-coral-600 transition-colors;
+}
+
+@utility card-base {
+  @apply rounded-lg border border-gray-200 bg-white shadow-sm;
+}
+
+@utility text-primary {
+  @apply text-teal-600;
+}
+
+@utility text-secondary {
+  @apply text-gold-600;
+}
+
+@utility text-accent {
+  @apply text-coral-600;
+}
+
+/* Custom CSS Keyframe Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@utility animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+@utility animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
